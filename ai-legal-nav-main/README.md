@@ -1,395 +1,183 @@
-# Legal Compass Backend
+Here’s a proposed **README.md** file for the *Legal Compass Frontend*, covering setup, features, tech stack, usage etc. You can tweak as needed for your project.
 
-A comprehensive Node.js/Express backend for the Legal Compass AI-powered legal document analysis platform.
+---
+
+````markdown
+# Legal Compass — Frontend
+
+A polished, user‑friendly frontend for the Legal Compass legal document analysis platform.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)  
+- [Features](#features)  
+- [Tech Stack](#tech-stack)  
+- [Getting Started](#getting-started)  
+  - [Prerequisites](#prerequisites)  
+  - [Installation](#installation)  
+  - [Environment Variables](#environment-variables)  
+  - [Running the Application](#running-the-application)  
+- [Usage](#usage)  
+- [Folder Structure](#folder-structure)  
+- [Testing](#testing)  
+- [Contributing](#contributing)  
+- [License](#license)  
+
+---
+
+## Overview
+
+Legal Compass is an AI‑powered platform that transforms complex legal documents into clear, actionable insights. This frontend provides the user interface for signing up/logging in, uploading documents, viewing analysis (summaries, timelines, risk), interacting via conversational Q&A, comparing document versions, downloading summaries, and more.
+
+---
 
 ## Features
 
-- **Document Analysis**: AI-powered analysis of legal documents using Google Gemini
-- **Multilingual Support**: Process documents in multiple languages
-- **Bulk Processing**: Handle multiple documents for organizations
-- **Conversational Q&A**: Ask questions about analyzed documents
-- **Behavioral Simulations**: Model real-world scenarios based on contract terms
-- **Document Comparison**: Compare different versions of contracts
-- **Risk Assessment**: Comprehensive risk scoring and analysis
-- **Secure Storage**: Firebase integration for secure document storage
-- **Rate Limiting**: Protection against API abuse
-- **Authentication**: Firebase Auth integration
+- Sign up / Login using Firebase Authentication  
+- Single and bulk document upload (drag & drop)  
+- Document Preview + Simplified Summary view  
+- Critical Timeline of key dates / obligations  
+- Glossary of legal terms extracted from documents  
+- Interactive Q&A / simulations in chat panel  
+- Compare different versions of documents  
+- Export summary / PDF download  
+- Multilingual UI support  
+- Feedback submission & analytics dashboard  
+
+---
 
 ## Tech Stack
 
-- **Runtime**: Node.js 18+
-- **Framework**: Express.js
-- **AI Service**: Google Gemini API
-- **Database**: MongoDb, cloudinary
-- **Storage**: Firebase Cloud Storage
-- **Authentication**: Firebase Auth
-- **File Processing**: pdf-parse, mammoth
-- **Security**: helmet, cors, rate limiting
+- **Framework**: React (or Next.js) with TypeScript  
+- **State Management**: React Context / Redux / Zustand  
+- **Styling**: Tailwind CSS / Material UI / Chakra UI  
+- **PDF Viewing & File Previews**: PDF.js or similar preview library  
+- **File Uploads**: react‑dropzone or a custom drag‑and‑drop component  
+- **Internationalization (i18n)**: React‑i18next (or equivalent)  
+- **HTTP & API Calls**: Axios or Fetch with interceptors for auth, error handling  
+- **Routing**: React Router (or Next.js built‑in routing)  
+- **Authentication**: Firebase Auth  
+- **UI/UX Enhancements**: Loading spinners/skeletons, hover effects, smooth scroll, animations  
 
-## Quick Start
+---
 
-### 1. Prerequisites
+## Getting Started
 
-- Node.js 18 or higher
-- Firebase project with Firestore and Storage enabled
-- Google Cloud project with Gemini API access
+### Prerequisites
 
-### 2. Installation
+- Node.js (version 18 or newer recommended)  
+- Access / credentials for the Legal Compass backend API (Endpoints, API keys etc.)  
+- Firebase setup (for auth & possibly storage)  
+- Environment to host / serve static frontend assets  
+
+### Installation
 
 ```bash
-# Clone the repository
-git clone <your-repo-url>
-cd legal-compass-backend
+# Clone this repository
+git clone <frontend‑repo-url>
+cd legal‑compass‑frontend
 
 # Install dependencies
 npm install
-```
+````
 
-### 3. Environment Setup
+### Environment Variables
 
-Create a `.env` file in the root directory:
+Create a `.env` file in the project root with variables like:
 
 ```env
-# Server Configuration
-PORT=3000
-NODE_ENV=development
-FRONTEND_URL=http://localhost:3000
-
-# Google Gemini AI API
-GEMINI_API_KEY=your_gemini_api_key_here
-
-# Firebase Configuration
-FIREBASE_PROJECT_ID=your_firebase_project_id
-FIREBASE_STORAGE_BUCKET=your_firebase_project_id.appspot.com
-
-# Security
-JWT_SECRET=your_jwt_secret_key_here
-ENCRYPTION_KEY=your_32_character_encryption_key
-
-# Rate Limiting
-RATE_LIMIT_WINDOW_MS=900000
-RATE_LIMIT_MAX_REQUESTS=100
-
-# File Upload Limits
-MAX_FILE_SIZE=10485760
-MAX_FILES_BULK=50
+REACT_APP_API_URL=https://api.legal‑compass.com
+REACT_APP_FIREBASE_API_KEY=your_firebase_api_key
+REACT_APP_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+REACT_APP_FIREBASE_PROJECT_ID=your_project_id
+REACT_APP_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+REACT_APP_I18N_DEFAULT_LANGUAGE=en
+# any other relevant variables (analytics, feature flags etc.)
 ```
 
-### 4. Firebase Setup
-
-1. Create a Firebase project at [Firebase Console](https://console.firebase.google.com)
-2. Enable Firestore Database
-3. Enable Cloud Storage
-4. Enable Authentication
-5. Generate a service account key:
-   - Go to Project Settings > Service Accounts
-   - Click "Generate new private key"
-   - Save the JSON file as `config/firebase-service-account.json`
-
-### 5. Google Cloud Setup
-
-1. Enable the Gemini API in Google Cloud Console
-2. Create an API key for the Gemini API
-3. Add the API key to your `.env` file
-
-### 6. Run the Application
+### Running the Application
 
 ```bash
-# Development mode
+# For development
 npm run dev
 
-# Production mode
+# Or if using Create React App
 npm start
+
+# For production build
+npm run build
 ```
 
-The API will be available at `http://localhost:3000`
+The app will default to running at `http://localhost:3000` (or whatever port your development setup uses).
 
-## API Documentation
+---
 
-### Authentication
+## Usage
 
-All endpoints (except `/health` and `/status`) require Firebase Authentication token:
+Once running:
 
-```
-Authorization: Bearer <firebase-id-token>
-```
+1. Sign up / log in via the UI.
+2. On the Dashboard, drag & drop a document (single or bulk).
+3. After processing, view the workspace with document preview + simplified summary.
+4. Use features: Timeline, Chat / Simulations, Glossary, Compare, Export PDF.
+5. Submit feedback or view analytics via the dashboard or profile.
 
-### Core Endpoints
+---
 
-#### Document Analysis
+## Folder Structure
 
-**Single Document Analysis**
-```
-POST /api/documents/analyze
-Content-Type: multipart/form-data
-
-Body:
-- document: File (PDF, DOC, DOCX, TXT)
-- language: string (optional, default: "en")
-```
-
-**Bulk Document Analysis**
-```
-POST /api/documents/bulk-analyze
-Content-Type: multipart/form-data
-
-Body:
-- documents: File[] (up to 50 files)
-- language: string (optional, default: "en")
-- organizationId: string (required)
-- batchId: string (optional)
-```
-
-#### Document Retrieval
-
-**Get Document by ID**
-```
-GET /api/documents/{documentId}
-```
-
-**Get User Documents**
-```
-GET /api/documents?limit=20&offset=0&sortBy=createdAt&sortOrder=desc
-```
-
-#### Interactive Features
-
-**Ask Questions**
-```
-POST /api/documents/{documentId}/question
-
-Body:
-{
-  "question": "What happens if I terminate early?"
-}
-```
-
-**Run Simulations**
-```
-POST /api/documents/{documentId}/simulate
-
-Body:
-{
-  "scenario": "If I miss two rent payments, what happens?"
-}
-```
-
-**Compare Documents**
-```
-POST /api/documents/compare
-
-Body:
-{
-  "documentId1": "doc1-id",
-  "documentId2": "doc2-id"
-}
-```
-
-#### Analytics and Feedback
-
-**Get Analytics**
-```
-GET /api/analytics?timeRange=30d
-```
-
-**Submit Feedback**
-```
-POST /api/documents/{documentId}/feedback
-
-Body:
-{
-  "rating": 5,
-  "comment": "Very helpful analysis",
-  "helpful": true,
-  "category": "analysis"
-}
-```
-
-### Response Format
-
-All API responses follow this format:
-
-```json
-{
-  "success": true,
-  "statusCode": 200,
-  "message": "Operation completed successfully",
-  "data": {
-    // Response data here
-  },
-  "timestamp": "2024-01-01T00:00:00.000Z"
-}
-```
-
-Error responses:
-
-```json
-{
-  "success": false,
-  "statusCode": 400,
-  "error": "Error message",
-  "timestamp": "2024-01-01T00:00:00.000Z"
-}
-```
-
-## File Structure
+Below is a typical layout; adapt as per your project conventions.
 
 ```
-legal-compass-backend/
-├── server.js              # Main application entry point
-├── package.json           # Dependencies and scripts
-├── .env.example          # Environment variables template
-├── README.md             # This file
-├── config/
-│   └── firebase-service-account.json  # Firebase credentials
-├── middleware/
-│   └── validation.js     # Request validation middleware
-├── models/
-│   └── Document.js       # Document data model
-├── routes/
-│   └── index.js          # API routes
-├── services/
-│   └── aiService.js      # AI integration service
-└── utils/
-    └── helpers.js        # Utility functions
+legal‑compass‑frontend/
+├── public/
+│   └── index.html
+├── src/
+│   ├── assets/            # images, icons, fonts
+│   ├── components/        # reusable UI components
+│   ├── pages/             # page‑level components (Dashboard, Workspace, Compare, etc.)
+│   ├── routes/            # routing definitions
+│   ├── services/          # API calls, auth wrappers, file upload utilities
+│   ├── hooks/             # custom React hooks
+│   ├── context/           # global state management
+│   ├── i18n/              # internationalization setup
+│   ├── styles/            # Tailwind or theme setup, global styles
+│   ├── utils/             # helper functions
+│   └── App.tsx            # root component
+├── .env
+├── package.json
+├── tsconfig.json          # if using TS
+└── README.md
 ```
 
-## Development
+---
 
-### Available Scripts
+## Testing
+
+*(If you have tests; if not, you can remove or plan to add this section.)*
+
+* Unit tests for components (e.g. using Jest + React Testing Library)
+* Integration tests for flows (upload → summary → export)
+* UI tests / End‑to‑End (E2E) using Cypress / Playwright
 
 ```bash
-npm start        # Start production server
-npm run dev      # Start development server with nodemon
-npm test         # Run tests
-npm run lint     # Run ESLint
-npm run lint:fix # Fix ESLint errors
-```
-
-### Testing
-
-```bash
-# Run all tests
 npm test
-
-# Run tests in watch mode
-npm run test:watch
+# or
+npm run test:e2e
 ```
 
-### Linting
-
-```bash
-# Check for linting errors
-npm run lint
-
-# Fix linting errors automatically
-npm run lint:fix
-```
-
-## Deployment
-
-### Google Cloud Functions
-
-```bash
-# Deploy to Google Cloud Functions
-npm run deploy
-```
-
-### Docker
-
-Create a `Dockerfile`:
-
-```dockerfile
-FROM node:18-alpine
-
-WORKDIR /app
-
-COPY package*.json ./
-RUN npm ci --only=production
-
-COPY . .
-
-EXPOSE 3000
-
-CMD ["npm", "start"]
-```
-
-Build and run:
-
-```bash
-docker build -t legal-compass-backend .
-docker run -p 3000:3000 legal-compass-backend
-```
-
-## Security Features
-
-- **Rate Limiting**: Protects against API abuse
-- **Input Validation**: Validates all user inputs
-- **File Scanning**: Basic malicious content detection
-- **Authentication**: Firebase Auth integration
-- **CORS**: Configurable cross-origin resource sharing
-- **Helmet**: Security headers middleware
-- **Sanitization**: Input sanitization for XSS prevention
-
-## Monitoring and Logging
-
-### Health Checks
-
-```bash
-# Check API health
-curl http://localhost:3000/api/health
-
-# Check service status
-curl http://localhost:3000/api/status
-```
-
-### Logging
-
-The application logs important events and errors. In production, consider using a logging service like Google Cloud Logging or Winston.
-
-## Rate Limits
-
-- **Document Analysis**: 10 requests per minute per user
-- **Bulk Analysis**: 5 requests per 5 minutes per user
-- **Questions**: 20 requests per minute per user
-- **Simulations**: 10 requests per minute per user
-- **Comparisons**: 5 requests per 5 minutes per user
-
-## Supported File Types
-
-- **PDF**: `.pdf`
-- **Word Documents**: `.docx`
-- **Text Files**: `.txt`
-- **Legacy Word**: `.doc` (limited support)
-
-**File Size Limit**: 10MB per file
-**Bulk Upload Limit**: 50 files per request
-
-## Error Handling
-
-The API provides detailed error messages and appropriate HTTP status codes:
-
-- `400` - Bad Request (validation errors, invalid files)
-- `401` - Unauthorized (missing/invalid auth token)
-- `403` - Forbidden (access denied)
-- `404` - Not Found (document not found)
-- `409` - Conflict (duplicate document)
-- `429` - Too Many Requests (rate limit exceeded)
-- `500` - Internal Server Error (server/AI service errors)
+---
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new functionality
-5. Ensure all tests pass
-6. Submit a pull request
+We welcome contributions! To contribute:
 
-## License
+1. Fork the repo
+2. Create a new feature or bugfix branch: `git checkout ‑b feature/your‑feature`
+3. Implement your change, add/update tests where appropriate
+4. Make sure linting passes and code is formatted
+5. Submit a pull request with clear description of your changes
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-For support, please contact [your-email@example.com] or create an issue in the repository.
+---

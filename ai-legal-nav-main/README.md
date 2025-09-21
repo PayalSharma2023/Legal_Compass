@@ -1,7 +1,3 @@
-Here’s a proposed **README.md** file for the *Legal Compass Frontend*, covering setup, features, tech stack, usage etc. You can tweak as needed for your project.
-
----
-
 ````markdown
 # Legal Compass — Frontend
 
